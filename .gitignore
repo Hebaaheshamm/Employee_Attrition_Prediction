@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Virtual environments and secrets
+.venv/
+venv/
+.env
+.env.*
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Local dataset (do not commit raw HR data by default)
+WA_Fn-UseC_-HR-Employee-Attrition.csv
+data/
