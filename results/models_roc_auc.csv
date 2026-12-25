@@ -1,0 +1,6 @@
+Model,ROC-AUC
+Logistic Regression,0.8031699543457662
+Random Forest,0.7842191403221639
+KNN,0.5946248600223965
+Decision Tree,0.5669308295288138
+Dummy (most frequent),0.5
