@@ -1,6 +1,6 @@
 # Employee Attrition Prediction
 
-A Python machine-learning classification project that predicts employee attrition using the IBM HR Analytics Employee Attrition dataset. The notebook covers exploratory data analysis, preprocessing pipelines, comparison of five classifiers, GridSearchCV tuning, validation-based threshold selection, held-out test evaluation, feature importance, and prediction examples.
+A Python machine-learning classification project that predicts employee attrition using the IBM HR Analytics Employee Attrition dataset. The project compares five classifiers, tunes Random Forest with GridSearchCV, selects a classification threshold using validation data, and evaluates the final model on a held-out test set.
 
 ## Final experiment results
 
@@ -20,7 +20,7 @@ The Dummy baseline's accuracy was 0.8401 despite zero positive-class precision, 
 
 ## Dataset
 
-The project uses the IBM HR Analytics Employee Attrition & Performance dataset. The CSV is not committed to this repository; place it at `data/WA_Fn-UseC_-HR-Employee-Attrition.csv` before running the notebook. Review the original dataset source and license terms before redistribution. Do not add private or organization-specific employee records to a public repository.
+The project uses the IBM HR Analytics Employee Attrition & Performance dataset. The CSV is not committed to this repository. Place it at `data/WA_Fn-UseC_-HR-Employee-Attrition.csv` before running the notebook. Review the original dataset source and license terms before redistribution. Do not add private or organization-specific employee records to a public repository.
 
 ## Workflow
 
@@ -48,22 +48,14 @@ jupyter notebook Employee_Attrition_Prediction.ipynb
 
 The notebook expects the dataset at `data/WA_Fn-UseC_-HR-Employee-Attrition.csv`.
 
-## Repository structure
+## Files currently committed
 
-```text
-Employee_Attrition_Prediction/
-├── Employee_Attrition_Prediction.ipynb
-├── README.md
-├── requirements.txt
-├── .gitignore
-└── results/
-    ├── all_models_comparison.csv
-    ├── final_project_results.csv
-    ├── models_roc_auc.csv
-    ├── validation_threshold_optimization.csv
-    ├── test_threshold_comparison.csv
-    └── final_feature_importance.csv
-```
+- `README.md` — project overview, workflow, and verified evaluation summary.
+- `requirements.txt` — Python dependencies.
+- `.gitignore` — ignores local data and generated model binaries.
+- `results/` — model comparison, ROC-AUC, threshold selection, final test metrics, and feature importance CSV files.
+
+**Project completion note:** The executed notebook and dataset are included in the prepared project bundle, but the notebook binary has not yet been committed to this repository.
 
 ## Limitations and responsible use
 
