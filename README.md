@@ -1,105 +1,114 @@
 # Employee Attrition Prediction
 
-## Overview
-This project is a Machine Learning classification project that predicts whether an employee is likely to leave a company using HR analytics data.
+A Machine Learning classification project that explores employee attrition using HR analytics data. The notebook covers data exploration, preprocessing, model comparison, hyperparameter tuning, threshold selection, evaluation, feature importance, and reusable predictions.
 
-The goal is to help HR teams identify potential employee attrition and support better employee retention decisions.
+> **Project status:** The notebook is uploaded as a source notebook. It currently has no saved cell outputs, and its final recommendation section is a prompt to be completed after running the experiment. Do not interpret this repository as containing verified model metrics until the notebook has been executed successfully.
+
+## Objective
+
+Predict whether an employee is likely to leave the company (`Attrition = Yes`) using the IBM HR Analytics Employee Attrition & Performance dataset. The intended use is decision support for exploring retention risks, not automated employment decisions.
 
 ## Dataset
-**IBM HR Analytics Employee Attrition & Performance Dataset**
 
-The dataset contains employee-related information such as age, job role, monthly income, overtime, job satisfaction, and other HR attributes.
+**IBM HR Analytics Employee Attrition & Performance** (commonly distributed through Kaggle).
 
-The target variable is `Attrition`:
-- `Yes (1)`: Employee leaves the company.
-- `No (0)`: Employee stays in the company.
+The target column is `Attrition`:
+- `Yes` → 1 (employee leaves)
+- `No` → 0 (employee stays)
 
-Download the dataset from Kaggle and upload the CSV file when running the notebook.
+The dataset is not included in this repository. Obtain it from its original Kaggle source and upload the CSV when prompted by the notebook. Please review the dataset's license and terms before reuse.
 
-## Project Workflow
+## Workflow
 
-1. Problem Understanding
-2. Data Loading and Exploration
+1. Problem definition and target identification
+2. Data loading, structure inspection, descriptive statistics, missing values and duplicates
 3. Exploratory Data Analysis (EDA)
-4. Data Cleaning and Preprocessing
-5. Feature Engineering and Encoding
-6. Train-Test Splitting
-7. Model Training and Comparison
-8. Hyperparameter Tuning using GridSearchCV
-9. Classification Threshold Optimization
-10. Model Evaluation
-11. Feature Importance Analysis
-12. Employee Attrition Prediction
-13. Model Saving and Reloading
+4. Feature/target separation and removal of identifier or constant columns
+5. Stratified train/test split
+6. Preprocessing with categorical encoding and numerical scaling in pipelines
+7. Baseline and classifier training
+8. Model comparison and evaluation
+9. Random Forest hyperparameter tuning with GridSearchCV
+10. Validation-based classification threshold selection
+11. Final evaluation on the held-out test set
+12. Feature importance and single-/multi-employee prediction examples
+13. Exporting evaluation tables and saving/reloading model artifacts
 
-## Machine Learning Models
+## Models
 
-The following models were implemented and compared:
-
-- Dummy Classifier (Baseline)
+The notebook implements:
+- Dummy Classifier (most-frequent baseline)
 - Logistic Regression
 - K-Nearest Neighbors (KNN)
 - Decision Tree
 - Random Forest
 
-Random Forest was further optimized using GridSearchCV and validation-based threshold selection.
+Random Forest is further tuned using GridSearchCV. A classification threshold is selected using validation data, while the held-out test set is reserved for final evaluation.
 
-## Evaluation Metrics
+## Evaluation
 
-The models were evaluated using:
+The notebook calculates Accuracy, Precision, Recall, F1-score and ROC-AUC, and creates confusion matrices, classification reports and ROC/threshold visualizations.
 
-- Accuracy
-- Precision
-- Recall
-- F1-Score
-- ROC-AUC
-- Confusion Matrix
-- Classification Report
+**No performance figures are stated here** because the uploaded notebook has not been executed and contains no saved outputs. Run it to generate project-specific results before making a final model recommendation.
 
-## Technologies & Libraries
+## Repository Structure
 
-- Python
-- NumPy
-- Pandas
-- Matplotlib
-- Seaborn
-- Scikit-learn
-- Joblib
-- Google Colab
+```
+Employee_Attrition_Prediction/
+├── Employee_Attrition_Prediction.ipynb
+├── README.md
+├── requirements.txt
+└── .gitignore
+```
 
-## How to Run
+## Requirements
+
+Python 3.9+ is recommended. Install dependencies with:
+
+```bash
+pip install -r requirements.txt
+```
+
+## Run the Notebook
 
 1. Clone or download this repository.
-2. Open the notebook using Google Colab or Jupyter Notebook.
-3. Install the required libraries using:
+2. Open `Employee_Attrition_Prediction.ipynb` in Google Colab or Jupyter Notebook.
+3. Install the dependencies.
+4. Download the IBM HR Analytics dataset from Kaggle and upload the CSV when prompted (the notebook currently uses Google Colab's upload interface).
+5. Run all cells from top to bottom.
+6. Review the computed metrics and complete the final recommendation based on the actual validation/test results.
 
-   `pip install -r requirements.txt`
+## Generated Artifacts
 
-4. Download the IBM HR Analytics Employee Attrition dataset from Kaggle.
-5. Upload the dataset CSV file when prompted by the notebook.
-6. Run all notebook cells from top to bottom.
+When the corresponding notebook cells are run, the notebook exports:
+- `all_models_comparison.csv`
+- `models_roc_auc.csv`
+- `final_project_results.csv`
+- `validation_threshold_optimization.csv`
+- `test_threshold_comparison.csv`
+- `final_feature_importance.csv`
+- `final_employee_attrition_model.pkl`
+- `optimal_threshold.pkl`
+- `employee_attrition_feature_columns.pkl`
 
-## Project Files
+These are generated outputs and are not included by default. Avoid committing large or sensitive datasets and model artifacts unless there is a clear reason and the data license permits it.
 
-- `Employee_Attrition_Prediction.ipynb`: Main project notebook.
-- `requirements.txt`: Required Python libraries.
-- `README.md`: Project documentation.
+## Limitations and Responsible Use
 
-## Limitations
-
-- The dataset may not represent every company or industry.
-- Historical correlations do not necessarily imply causation.
-- HR data may contain biases.
-- Predictions should be used as decision-support information, not as the sole basis for employment decisions.
+- The dataset may not represent every company, industry, or country.
+- Historical correlations do not prove that a feature causes employee attrition.
+- HR datasets may encode historical biases.
+- Predictions should support careful human review, not determine hiring, promotion, termination, or other employment decisions.
+- Any real-world use requires organizational validation, fairness assessment, privacy safeguards, and ongoing monitoring.
 
 ## Future Improvements
 
-- External validation using real organizational data.
-- Model calibration.
-- Fairness and bias analysis.
-- Performance monitoring over time.
-- Deployment through a web application.
+- Validate on data from a real organization (with appropriate permissions).
+- Assess calibration and decision thresholds against documented business costs.
+- Conduct fairness and subgroup performance analysis.
+- Monitor drift and model performance over time.
+- Consider a deployment interface only after validation.
 
 ---
 
-**Note:** This project is an educational Machine Learning project.
+**Educational project — not a production HR decision system.**
